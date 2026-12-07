@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Generated previews & local test data (prevent leaking client payloads)
+*.pdf
+payloads/*.json
+!payloads/sample-payload.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
