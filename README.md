@@ -1,6 +1,6 @@
 # EJS & HTML Previewer
 
-A lightweight local preview tool built to test and iterate on `.ejs` and HTML layouts using sample JSON payloads before deploying them to AWS S3 / Lambda.
+A lightweight local preview tool built to test and iterate on `.ejs` and HTML layouts using sample JSON payloads
 
 ## Setup & Usage
 
