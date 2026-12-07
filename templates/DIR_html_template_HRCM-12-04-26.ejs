@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #e5e7eb;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      tab-size: 4;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      line-height: inherit;
+    }
+
+    img {
+      display: block;
+      vertical-align: middle;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .invisible { visibility: hidden; }
+    .absolute { position: absolute; }
+    .float-right { float: right; }
+    .float-left { float: left; }
+    .table { display: table; }
+    .grid { display: grid; }
+    .w-full { width: 100%; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .grid-cols-16 { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .col-span-3 { grid-column: span 3 / span 3; }
+    .col-span-4 { grid-column: span 4 / span 4; }
+    .col-span-5 { grid-column: span 5 / span 5; }
+    .col-span-6 { grid-column: span 6 / span 6; }
+    .col-span-7 { grid-column: span 7 / span 7; }
+    .col-span-9 { grid-column: span 9 / span 9; }
+    .col-span-12 { grid-column: span 12 / span 12; }
+
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-16 { margin-top: 4rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-16 { margin-bottom: 4rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .ml-1 { margin-left: 0.25rem; }
+
+    .pt-12 { padding-top: 3rem; }
+    .pl-12 { padding-left: 3rem; }
+    .pr-12 { padding-right: 3rem; }
+
+    .text-center { text-align: center; }
+    .align-middle { vertical-align: middle; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-semibold { font-weight: 600; }
+    .text-transparent { color: transparent; }
+
+    .grid div {
+      border-top: 1px solid black;
+      border-left: 1px solid black;
+      padding: 3px;
+    }
+
+    .border-rigth { border-right: 1px solid black; }
+    .border-botton { border-bottom: 1px solid black; }
+    .border-top-bottom-none { border-top: none !important; border-bottom: none !important; }
+    .border-bottom-none { border-bottom: none !important; }
+    .border-top-none { border-top: none !important; }
+    .border-right-none { border-right: none !important; }
+    .border-left-none { border-left: none !important; }
+
+    .logo { height: 85px; }
+    .logo img { height: 56px; margin-top: 12px; }
+    .height-blank { height: 42px; }
+
+    .pipes-images {
+      width: 100%;
+      height: 290px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      border: none !important;
+    }
+
+    .images-grid > div {
+      padding: 4px 6px;
+    }
+
+    .images-grid .pipes-images {
+      margin-bottom: 4px;
+    }
+
+    .photo-caption {
+      display: block;
+      min-height: 18px;
+      line-height: 1.25;
+    }
+
+    .notes-box {
+      border: 1px solid #000 !important;
+      box-sizing: border-box;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      padding: 6px 8px;
+      background: #fff;
+    }
+
+    .notes-box .notes-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      border: none !important;
+    }
+
+    .notes-box .notes-body {
+      display: block;
+      white-space: pre-line;
+      padding: 0;
+      border: none !important;
+    }
+
+    .notes-chunk { margin-top: 1rem; }
+    .notes-chunk.notes-chunk-first { margin-top: 1rem; }
+
+    .image-pair {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .section { padding-top: 20px; }
+
+    .keep-together {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .manpower-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .margintopheader { margin-top: 18px; }
+
+    @media print {
+      .print\:visible { visibility: visible; }
+      .page-break {
+        display: block;
+        break-before: page;
+        page-break-before: always;
+        height: 0;
+        margin: 0;
+        border: 0;
+        padding: 0;
+      }
+      .section { overflow: visible; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="content">
+    <!-- PAGE 1: HEADER + CHECKLIST + ACTIVITY -->
+    <div class="section pt-12 pl-12 pr-12" data-paginate-section>
+      <div class="grid grid-cols-7 keep-together">
+        <div class="font-semibold">Inspector Name:</div>
+        <div class="col-span-3"><%= templatevalues.directvalues['{{d_name}}'] %></div>
+        <div class="font-semibold">Date:</div>
+        <div class="col-span-2 border-rigth"><%= templatevalues.directvalues['{{d_date}}'] %></div>
+
+        <div class="font-semibold">Work Order No:</div>
+        <div class="col-span-3"><%= templatevalues.directvalues['{{d_wo}}'] %></div>
+        <div class="font-semibold">Spec:</div>
+        <div class="col-span-2 border-rigth"><%= templatevalues.directvalues['{{d_spec}}'] %></div>
+
+        <div class="font-semibold">Contractors:</div>
+        <div class="col-span-3"><%= templatevalues.directvalues['{{d_contr}}'] %></div>
+        <div class="font-semibold">Weather:</div>
+        <div class="col-span-2 border-rigth"><%= templatevalues.directvalues['{{d_weather}}'] %></div>
+
+        <div class="font-semibold">Project:</div>
+        <div class="col-span-3"><%= templatevalues.directvalues['{{d_proj}}'] %></div>
+        <div class="font-semibold">Section:</div>
+        <div class="col-span-2 border-rigth"><%= templatevalues.directvalues['{{d_sect}}'] %></div>
+
+        <div class="border-botton font-semibold">Location:</div>
+        <div class="col-span-6 border-rigth border-botton"><%= templatevalues.directvalues['{{d_loc}}'] %></div>
+      </div>
+
+      <div class="grid grid-cols-12 mt-2">
+        <div class="col-span-9 font-semibold">1.) WELDING (187.0055, 187.0056, 187.0175, 187.0200, 4003):</div>
+        <div class="text-center font-semibold">QTY</div>
+        <div class="text-center font-semibold">NO</div>
+        <div class="text-center font-semibold border-rigth">NA</div>
+
+        <div class="col-span-9">a. All welding in accordance with the applicable welding procedure?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1a_qty}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1a_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{1a_na}}'] %></div>
+
+        <div class="col-span-9">b. All welds were radiographed/Dye Penetrant/Mag Particle per the contract specifications and in accordance with appropriate Gas Standards?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1b_qty}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1b_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{1b_na}}'] %></div>
+
+        <div class="col-span-9">c. All welds were visually inspected in accordance with appropriate Gas Standards?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1c_qty}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1c_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{1c_na}}'] %></div>
+
+        <div class="col-span-9">d. Was the Radiography Field Checklist Initiated?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1d_qty}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{1d_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{1d_na}}'] %></div>
+
+        <div class="col-span-12 border-rigth"></div>
+
+        <div class="col-span-9 font-semibold">2.) COATINGS (186.0103, 186.0104, 186.0108, 186.0110):</div>
+        <div class="text-center font-semibold">YES</div>
+        <div class="text-center font-semibold">NO</div>
+        <div class="text-center font-semibold border-rigth">NA</div>
+
+        <div class="col-span-9">a. Coating inspected with Holiday detector (Jeep) for damage and subsequently reported with all discrepancies corrected.</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2a_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2a_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{2a_na}}'] %></div>
+
+        <div class="col-span-9">b. All above ground pipe visually inspected, rust removed and painted with proper paint.</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2b_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2b_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{2b_na}}'] %></div>
+
+        <div class="col-span-9">c. All insulation and metal jacketing installed and visually inspected.</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2c_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2c_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{2c_na}}'] %></div>
+
+        <div class="col-span-9">d. All sandblasting and metal repairs complete, and re-coating inspected ready for bolt up.</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2d_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{2d_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{2d_na}}'] %></div>
+
+        <div class="col-span-12 border-rigth"></div>
+
+        <div class="col-span-9 font-semibold">3.) BACKFILL (223.0002, 223.0140, 184.0055):</div>
+        <div class="text-center font-semibold">YES</div>
+        <div class="text-center font-semibold">NO</div>
+        <div class="text-center font-semibold border-rigth">NA</div>
+
+        <div class="col-span-9">a. Did the contractor place 6" sand pad in trench prior to installation of pipeline?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3a_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3a_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{3a_na}}'] %></div>
+
+        <div class="col-span-9">b. Did contractor place 12" min. sand or select fill shade on top of pipeline prior to backfill?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3b_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3b_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{3b_na}}'] %></div>
+
+        <div class="col-span-9">c. Is native soil rock free and suitable for backfill in accordance with the contract specifications?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3c_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3c_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{3c_na}}'] %></div>
+
+        <div class="col-span-9">d. Contractor used slurry backfill. Was slurry composition adequate to meet minimal requirements?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3d_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3d_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{3d_na}}'] %></div>
+
+        <div class="col-span-9">e. Compaction test perform in accordance with permits?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3e_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{3e_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{3e_na}}'] %></div>
+
+        <div class="col-span-12 border-rigth"></div>
+
+        <div class="col-span-9 font-semibold">4.) PIPE BENDS &amp; TORQUING FLANGES (180.0020, 182.0070):</div>
+        <div class="text-center font-semibold">YES</div>
+        <div class="text-center font-semibold">NO</div>
+        <div class="text-center font-semibold border-rigth">NA</div>
+
+        <div class="col-span-9">a. All pipe bends were performed in accordance with appropriate Gas Standards?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{4a_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{4a_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{4a_na}}'] %></div>
+
+        <div class="col-span-9">b. Is contractor's bending equipment in accordance with appropriate Gas Standards?</div>
+        <div class="text-center"><%= templatevalues.directvalues['{{4b_yes}}'] %></div>
+        <div class="text-center"><%= templatevalues.directvalues['{{4b_no}}'] %></div>
+        <div class="text-center border-rigth"><%= templatevalues.directvalues['{{4b_na}}'] %></div>
+
+        <div class="col-span-9 border-botton">c. Flanges torqued in accordance with appropriate Gas Standards?</div>
+        <div class="text-center border-botton"><%= templatevalues.directvalues['{{4c_yes}}'] %></div>
+        <div class="text-center border-botton"><%= templatevalues.directvalues['{{4c_no}}'] %></div>
+        <div class="text-center border-botton border-rigth"><%= templatevalues.directvalues['{{4c_na}}'] %></div>
+      </div>
+
+      <div class="grid grid-cols-12 mt-2 keep-together">
+        <div class="col-span-2 font-semibold text-center">ACTIVITY</div>
+        <div class="col-span-4 font-semibold text-center">STA. TO STA./FT.</div>
+        <div class="font-semibold text-center">TOTAL TODAY</div>
+        <div class="font-semibold text-center">TOTAL TO DATE</div>
+        <div class="col-span-4 font-semibold text-center border-rigth">COMMENTS</div>
+
+        <div class="col-span-2 height-blank border-bottom-none font-semibold">TRENCHED</div>
+        <div class="col-span-2 border-bottom-none text-center"><%= templatevalues.directvalues['{{tr_from}}'] %></div>
+        <div class="col-span-2 border-bottom-none text-center"><%= templatevalues.directvalues['{{tr_to}}'] %></div>
+        <div class="text-center border-bottom-none"><%= templatevalues.directvalues['{{tr_today}}'] %></div>
+        <div class="text-center border-bottom-none"><%= templatevalues.directvalues['{{tr_total}}'] %></div>
+        <div class="col-span-4 border-bottom-none text-center border-rigth"><%= templatevalues.directvalues['{{tr_comm}}'] %></div>
+
+        <div class="col-span-2 height-blank border-top-bottom-none font-semibold">PIPE INSTALLED</div>
+        <div class="col-span-2 border-top-none text-center"><%= templatevalues.directvalues['{{pi_from}}'] %></div>
+        <div class="col-span-2 border-top-none text-center"><%= templatevalues.directvalues['{{pi_to}}'] %></div>
+        <div class="text-center border-top-none"><%= templatevalues.directvalues['{{pi_today}}'] %></div>
+        <div class="text-center border-top-none"><%= templatevalues.directvalues['{{pi_total}}'] %></div>
+        <div class="col-span-4 border-top-none text-center border-rigth"><%= templatevalues.directvalues['{{pi_comm}}'] %></div>
+
+        <div class="col-span-2 height-blank border-top-none font-semibold">BACKFILL</div>
+        <div class="col-span-2 border-top-none text-center"><%= templatevalues.directvalues['{{bf_from}}'] %></div>
+        <div class="col-span-2 border-top-none text-center"><%= templatevalues.directvalues['{{bf_to}}'] %></div>
+        <div class="text-center border-top-none"><%= templatevalues.directvalues['{{bf_today}}'] %></div>
+        <div class="text-center border-top-none"><%= templatevalues.directvalues['{{bf_total}}'] %></div>
+        <div class="col-span-4 border-top-none text-center border-rigth"><%= templatevalues.directvalues['{{bf_comm}}'] %></div>
+
+        <div class="col-span-2 font-semibold border-botton">COATING</div>
+        <div class="col-span-2 text-center border-botton"><%= templatevalues.directvalues['{{ct_from}}'] %></div>
+        <div class="col-span-2 text-center border-botton"><%= templatevalues.directvalues['{{ct_to}}'] %></div>
+        <div class="text-center border-botton"><%= templatevalues.directvalues['{{ct_today}}'] %></div>
+        <div class="text-center border-botton"><%= templatevalues.directvalues['{{ct_total}}'] %></div>
+        <div class="col-span-4 text-center border-botton border-rigth"><%= templatevalues.directvalues['{{ct_comm}}'] %></div>
+      </div>
+    </div>
+
+    <div class="page-break" data-auto-break="1"></div>
+
+    <!-- PAGE 2: MANPOWER & EQUIPMENT -->
+    <div class="section pt-12 pl-12 pr-12" data-paginate-section>
+      <div class="manpower-block keep-together">
+        <div class="grid grid-cols-5">
+          <div class="col-span-2 border-botton"><span class="font-semibold">Work Order No: </span><%= templatevalues.directvalues['{{d_wo}}'] %></div>
+          <div class="col-span-2 border-botton"><span class="font-semibold">Spec: </span><%= templatevalues.directvalues['{{d_spec}}'] %></div>
+          <div class="border-botton border-rigth"><span class="font-semibold">Date: </span><%= templatevalues.directvalues['{{d_date}}'] %></div>
+        </div>
+        <div class="grid grid-cols-16 mt-2">
+          <div class="col-span-5 font-semibold">MANPOWER <span class="float-right font-semibold">(No.)</span></div>
+          <div class="border-right-none font-semibold">HRS</div>
+          <div class="col-span-2 font-semibold border-rigth mr-1">Time IN - OUT</div>
+
+          <div class="col-span-5 font-semibold ml-1">EQUIPMENT</div>
+          <div class="col-span-3 font-semibold text-center border-rigth">NO. AND HRS</div>
+
+          <% var __rows = (templatevalues.array && templatevalues.array[0] && templatevalues.array[0].values) ? templatevalues.array[0].values : [];
+             for (var i = 0; i < __rows.length; i++) {
+               var __last = (i === __rows.length - 1);
+               var __bb = __last ? " border-botton" : ""; %>
+            <div class="col-span-5<%= __bb %>"><span class="float-left"><%= __rows[i]['{{r_labor}}'] %></span><span class="float-right"><%= __rows[i]['({{r_lbqty}})'] %></span></div>
+            <div class="text-center<%= __bb %>"><%= __rows[i]['{{r_lbhrs}}'] %></div>
+            <div class="col-span-2 text-center border-rigth mr-1<%= __bb %>"><%= __rows[i]['{{r_lbinout}}'] %></div>
+            <div class="col-span-5 ml-1<%= __bb %>"><span class="float-left"><%= __rows[i]['{{r_equip}}'] %></span></div>
+            <div class="text-center<%= __bb %>"><%= __rows[i]['{{r_eqqty}}'] %></div>
+            <div class="col-span-2 text-center border-rigth<%= __bb %>"><%= __rows[i]['{{r_eqhrs}}'] %></div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break" data-auto-break="1"></div>
+
+    <!-- PAGE 3: 4 PHOTOS TOGETHER IN 2x2 GRID -->
+    <div class="section pt-12 pl-12 pr-12 images-section" data-paginate-section data-page="images">
+      <div class="image-pair keep-together">
+        <div class="grid grid-cols-5">
+          <div class="col-span-2 border-botton"><span class="font-semibold">Work Order No: </span><%= templatevalues.directvalues['{{d_wo}}'] %></div>
+          <div class="col-span-2 border-botton"><span class="font-semibold">Spec: </span><%= templatevalues.directvalues['{{d_spec}}'] %></div>
+          <div class="border-botton border-rigth"><span class="font-semibold">Date: </span><%= templatevalues.directvalues['{{d_date}}'] %></div>
+        </div>
+
+        <div class="grid grid-cols-2 mt-2 images-grid">
+          <div class="border-botton">
+            <div class="pipes-images"
+              style="background-image: url('data:image/jpg;base64,<%= templatevalues.directvalues['{{m_image1}}'] %>');">
+            </div>
+            <span class="photo-caption"><%= templatevalues.directvalues['{{m_comment1}}'] %></span>
+          </div>
+          <div class="border-botton border-rigth">
+            <div class="pipes-images"
+              style="background-image: url('data:image/jpg;base64,<%= templatevalues.directvalues['{{m_image2}}'] %>');">
+            </div>
+            <span class="photo-caption"><%= templatevalues.directvalues['{{m_comment2}}'] %></span>
+          </div>
+
+          <div class="border-botton border-top-none">
+            <div class="pipes-images"
+              style="background-image: url('data:image/jpg;base64,<%= templatevalues.directvalues['{{m_image3}}'] %>');">
+            </div>
+            <span class="photo-caption"><%= templatevalues.directvalues['{{m_comment3}}'] %></span>
+          </div>
+          <div class="border-botton border-top-none border-rigth">
+            <div class="pipes-images"
+              style="background-image: url('data:image/jpg;base64,<%= templatevalues.directvalues['{{m_image4}}'] %>');">
+            </div>
+            <span class="photo-caption"><%= templatevalues.directvalues['{{m_comment4}}'] %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break" data-auto-break="1"></div>
+
+    <!-- PAGE 4: DETAIL OF DAY'S WORK + SIGNATURES -->
+    <div class="section pt-12 pl-12 pr-12" data-paginate-section data-page="notes">
+      <div class="grid grid-cols-5 keep-together">
+        <div class="col-span-2 border-botton"><span class="font-semibold">Work Order No: </span><%= templatevalues.directvalues['{{d_wo}}'] %></div>
+        <div class="col-span-2 border-botton"><span class="font-semibold">Spec: </span><%= templatevalues.directvalues['{{d_spec}}'] %></div>
+        <div class="border-botton border-rigth"><span class="font-semibold">Date: </span><%= templatevalues.directvalues['{{d_date}}'] %></div>
+      </div>
+
+      <div id="notes-chunks" class="notes-chunks">
+        <div class="notes-chunk notes-chunk-first keep-together">
+          <div class="notes-box span-margin">
+            <span class="notes-title">DETAIL OF DAY’S WORK</span>
+            <span class="notes-body" id="notes-source"><%= templatevalues.directvalues['{{d_notes}}'] %></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-6 mt-4 signatures-block keep-together">
+        <div class="col-span-2"><span class="font-semibold">Inspected by: </span><%= templatevalues.directvalues['{{d_inspby}}'] %></div>
+        <div><span class="font-semibold">Date: </span><%= templatevalues.directvalues['{{d_inspdate}}'] %></div>
+        <div class="col-span-3 border-rigth"><span class="font-semibold">Title / Company: </span><%= templatevalues.directvalues['{{d_insptitle}}'] %> / <%= templatevalues.directvalues['{{d_inspcompy}}'] %></div>
+
+        <div class="col-span-2 border-botton"><span class="font-semibold">Reviewed by: </span><%= templatevalues.directvalues['{{d_revby}}'] %></div>
+        <div class="border-botton"><span class="font-semibold">Date: </span><%= templatevalues.directvalues['{{d_revdate}}'] %></div>
+        <div class="col-span-3 border-botton border-rigth"><span class="font-semibold">Title / Company: </span><%= templatevalues.directvalues['{{d_revtitle}}'] %> / <%= templatevalues.directvalues['{{d_revcompy}}'] %></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var PAGE_HEIGHT_PX = 11 * 96;
+      var MARGIN_TOP_PX = 0.85 * 96;
+      var MARGIN_BOTTOM_PX = 0.7 * 96;
+      var USABLE_PX = PAGE_HEIGHT_PX - MARGIN_TOP_PX - MARGIN_BOTTOM_PX;
+      var PRINT_CONTENT_WIDTH_PX = Math.floor(7.5 * 96);
+
+      function clearRuntimeBreaks() {
+        Array.prototype.forEach.call(
+          document.querySelectorAll('div.page-break[data-auto-break="runtime"]'),
+          function (n) { if (n.parentNode) n.parentNode.removeChild(n); }
+        );
+      }
+
+      function insertRuntimeBreakBefore(el) {
+        if (!el || !el.parentNode) return;
+        if (el.previousElementSibling && el.previousElementSibling.classList.contains("page-break")) return;
+        var br = document.createElement("div");
+        br.className = "page-break";
+        br.setAttribute("data-auto-break", "runtime");
+        el.parentNode.insertBefore(br, el);
+      }
+
+      function precededByPageBreak(el) {
+        var node = el;
+        var root = document.getElementById("content") || document.body;
+        while (node && node !== root) {
+          if (node.previousElementSibling && node.previousElementSibling.classList.contains("page-break")) return true;
+          node = node.parentElement;
+        }
+        return false;
+      }
+
+      function measureNotesBox(paras, titleText, widthPx) {
+        var wrap = document.createElement("div");
+        wrap.className = "notes-box span-margin";
+        wrap.style.cssText =
+          "position:absolute;left:-9999px;top:0;visibility:hidden;box-sizing:border-box;" +
+          "width:" + widthPx + "px;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:1.5;";
+        var title = document.createElement("span");
+        title.className = "notes-title";
+        title.textContent = titleText;
+        var body = document.createElement("span");
+        body.className = "notes-body";
+        body.style.whiteSpace = "pre-line";
+        body.textContent = paras.join("\n\n");
+        wrap.appendChild(title);
+        wrap.appendChild(body);
+        document.body.appendChild(wrap);
+        var h = Math.ceil(wrap.getBoundingClientRect().height);
+        document.body.removeChild(wrap);
+        return h;
+      }
+
+      function shatterPara(para, title, widthPx, budget) {
+        if (measureNotesBox([para], title, widthPx) <= budget) return [para];
+        var parts = [];
+        var sentences = para.split(/(?<=[.!?])\s+/);
+        if (sentences.length === 1) sentences = para.split(/\s+/);
+        var cur = "";
+        for (var i = 0; i < sentences.length; i++) {
+          var piece = sentences[i];
+          var trial = cur ? cur + " " + piece : piece;
+          if (cur && measureNotesBox([trial], title, widthPx) > budget) {
+            parts.push(cur);
+            cur = piece;
+            if (measureNotesBox([cur], title, widthPx) > budget) {
+              var approx = Math.max(40, Math.floor(para.length * (budget / measureNotesBox([para], title, widthPx))));
+              while (cur.length) {
+                var slice = cur.slice(0, approx);
+                var rest = cur.slice(approx);
+                while (slice.length > 20 && measureNotesBox([slice], title, widthPx) > budget) {
+                  slice = slice.slice(0, Math.floor(slice.length * 0.85));
+                  rest = cur.slice(slice.length);
+                }
+                parts.push(slice);
+                cur = rest;
+              }
+            }
+          } else {
+            cur = trial;
+          }
+        }
+        if (cur) parts.push(cur);
+        return parts.length ? parts : [para];
+      }
+
+      function expandParasToFit(paras, title, widthPx, budget) {
+        var out = [];
+        for (var i = 0; i < paras.length; i++) {
+          var bits = shatterPara(paras[i], title, widthPx, budget);
+          for (var j = 0; j < bits.length; j++) out.push(bits[j]);
+        }
+        return out;
+      }
+
+      function splitNotesIntoClosedBoxes() {
+        var source = document.getElementById("notes-source");
+        var host = document.getElementById("notes-chunks");
+        var notesSection = document.querySelector('[data-page="notes"]');
+        if (!source || !host || !notesSection) return;
+
+        var raw = host.getAttribute("data-notes-raw");
+        if (!raw) {
+          raw = source.textContent || "";
+          host.setAttribute("data-notes-raw", raw);
+        }
+
+        var paras = String(raw).replace(/\r\n/g, "\n").split(/\n+/).map(function (p) {
+          return p.replace(/^\s+|\s+$/g, "");
+        }).filter(function (p) { return p.length > 0; });
+
+        if (!paras.length) {
+          host.setAttribute("data-notes-split", "1");
+          return;
+        }
+
+        var woHeader = notesSection.querySelector(":scope > .grid.grid-cols-5");
+        var woH = woHeader ? Math.ceil(woHeader.getBoundingClientRect().height) : 40;
+        var sectionPad = 40;
+        var widthPx = PRINT_CONTENT_WIDTH_PX;
+
+        var firstBudget = Math.max(140, Math.floor(USABLE_PX - woH - sectionPad - 120));
+        var contBudget = Math.max(140, Math.floor(USABLE_PX - sectionPad - 8));
+        contBudget = Math.min(contBudget, Math.floor(USABLE_PX * 0.85));
+
+        var titleFirst = "DETAIL OF DAY\u2019S WORK";
+        var titleCont = "DETAIL OF DAY\u2019S WORK (continued)";
+
+        paras = expandParasToFit(paras, titleFirst, widthPx, Math.max(firstBudget, contBudget));
+
+        var chunks = [];
+        var current = [];
+        var title = titleFirst;
+        var budget = firstBudget;
+
+        for (var i = 0; i < paras.length; i++) {
+          var trial = current.concat([paras[i]]);
+          var h = measureNotesBox(trial, title, widthPx);
+          if (current.length && h > budget) {
+            chunks.push({ paras: current.slice(), title: title });
+            current = [paras[i]];
+            title = titleCont;
+            budget = contBudget;
+          } else {
+            current = trial;
+          }
+        }
+        if (current.length) chunks.push({ paras: current, title: title });
+
+        Array.prototype.forEach.call(
+          host.querySelectorAll('div.page-break[data-auto-break="runtime"]'),
+          function (n) { if (n.parentNode) n.parentNode.removeChild(n); }
+        );
+        host.innerHTML = "";
+
+        for (var c = 0; c < chunks.length; c++) {
+          if (c > 0) {
+            var br = document.createElement("div");
+            br.className = "page-break";
+            br.setAttribute("data-auto-break", "runtime");
+            host.appendChild(br);
+          }
+
+          var chunk = document.createElement("div");
+          chunk.className = "notes-chunk" + (c === 0 ? " notes-chunk-first" : "");
+          chunk.style.breakInside = "avoid";
+          chunk.style.pageBreakInside = "avoid";
+
+          var box = document.createElement("div");
+          box.className = "notes-box span-margin";
+          box.style.breakInside = "avoid";
+          box.style.pageBreakInside = "avoid";
+
+          var t = document.createElement("span");
+          t.className = "notes-title";
+          t.textContent = chunks[c].title;
+
+          var b = document.createElement("span");
+          b.className = "notes-body";
+          b.textContent = chunks[c].paras.join("\n\n");
+
+          box.appendChild(t);
+          box.appendChild(b);
+          chunk.appendChild(box);
+          host.appendChild(chunk);
+        }
+
+        host.setAttribute("data-notes-split", "1");
+        host.setAttribute("data-notes-chunk-count", String(chunks.length));
+      }
+
+      function units() {
+        var root = document.getElementById("content") || document.body;
+        var nodes = Array.prototype.slice.call(
+          root.querySelectorAll(".keep-together:not(.signatures-block), .manpower-block, .image-pair, .notes-chunk")
+        );
+        return nodes.filter(function (el, _i, arr) {
+          return !arr.some(function (other) { return other !== el && el.contains(other); });
+        });
+      }
+
+      function placeSignature() {
+        var sig = document.querySelector(".signatures-block");
+        var chunks = document.querySelectorAll("#notes-chunks .notes-chunk");
+        var lastChunk = chunks.length ? chunks[chunks.length - 1] : null;
+        if (!sig || !lastChunk) return;
+        var sH = Math.ceil(sig.getBoundingClientRect().height);
+        var cH = Math.ceil(lastChunk.getBoundingClientRect().height);
+        if (sH > 0 && cH + 20 + sH > USABLE_PX) insertRuntimeBreakBefore(sig);
+      }
+
+      function paginate() {
+        clearRuntimeBreaks();
+        splitNotesIntoClosedBoxes();
+
+        var list = units();
+        var usedOnPage = 0;
+        var lastBottom = null;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+
+        for (var i = 0; i < list.length; i++) {
+          var el = list[i];
+          var rect = el.getBoundingClientRect();
+          var top = rect.top + scrollY;
+          var height = Math.ceil(rect.height);
+          if (height <= 0) continue;
+
+          if (precededByPageBreak(el)) {
+            usedOnPage = 0;
+            lastBottom = null;
+          }
+
+          var gap = 0;
+          if (lastBottom == null) {
+            if (!(usedOnPage === 0 && precededByPageBreak(el))) {
+              usedOnPage = Math.max(0, top - MARGIN_TOP_PX);
+              if (usedOnPage > USABLE_PX) usedOnPage = usedOnPage % USABLE_PX;
+            }
+          } else {
+            gap = Math.max(0, top - lastBottom);
+          }
+
+          var needsBreak = false;
+          if (height > USABLE_PX) needsBreak = usedOnPage > USABLE_PX * 0.2;
+          else needsBreak = usedOnPage > 8 && usedOnPage + gap + height > USABLE_PX;
+
+          if ((el.classList.contains("notes-chunk") || el.classList.contains("image-pair")) && precededByPageBreak(el)) {
+            needsBreak = false;
+          }
+
+          if (needsBreak) {
+            insertRuntimeBreakBefore(el);
+            usedOnPage = height;
+          } else if (height > USABLE_PX) {
+            usedOnPage = (usedOnPage + gap + height) % USABLE_PX;
+          } else {
+            usedOnPage = usedOnPage + gap + height;
+          }
+
+          lastBottom = top + height;
+        }
+
+        placeSignature();
+        document.documentElement.setAttribute("data-dir-paginated", "1");
+        var host = document.getElementById("notes-chunks");
+        if (host) {
+          document.documentElement.setAttribute(
+            "data-notes-chunks",
+            host.getAttribute("data-notes-chunk-count") || "0"
+          );
+        }
+      }
+
+      function run() {
+        try { paginate(); } catch (err) { console.error("DIR paginate failed", err); }
+      }
+
+      if (document.readyState === "complete") run();
+      else window.addEventListener("load", run);
+      window.addEventListener("beforeprint", run);
+    })();
+  </script>
+</body>
+
+</html>
