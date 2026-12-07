@@ -13,38 +13,6 @@ const PAYLOADS_DIR = path.join(__dirname, 'payloads');
 if (!fs.existsSync(TEMPLATES_DIR)) fs.mkdirSync(TEMPLATES_DIR);
 if (!fs.existsSync(PAYLOADS_DIR)) fs.mkdirSync(PAYLOADS_DIR);
 
-// Fallback mock data with valid 1x1 JPEG base64 images
-const sampleImg = '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
-const fallbackData = {
-  templatevalues: {
-    directvalues: {
-      '{{d_name}}': 'John Inspector',
-      '{{d_date}}': '12/04/2026',
-      '{{d_wo}}': 'WO-998877',
-      '{{d_spec}}': 'SPEC-101',
-      '{{d_contr}}': 'HRCM Contractors',
-      '{{d_weather}}': 'Clear 72F',
-      '{{d_proj}}': 'HRCM-ELR',
-      '{{d_sect}}': 'Section A',
-      '{{d_loc}}': 'Honor Rancho',
-      '{{m_image1}}': sampleImg, '{{m_comment1}}': 'Photo 1: Trench inspection completed.',
-      '{{m_image2}}': sampleImg, '{{m_comment2}}': 'Photo 2: Coating check.',
-      '{{m_image3}}': sampleImg, '{{m_comment3}}': 'Photo 3: Pipe bend verification.',
-      '{{m_image4}}': sampleImg, '{{m_comment4}}': 'Photo 4: Backfill sand pad.',
-      '{{d_notes}}': 'Daily work summary line 1.\nDaily work summary line 2.',
-      '{{d_inspby}}': 'John Inspector', '{{d_inspdate}}': '12/04/2026',
-      '{{d_insptitle}}': 'Inspector', '{{d_inspcompy}}': 'E2 Consulting',
-      '{{d_revby}}': 'Jane Reviewer', '{{d_revdate}}': '12/04/2026',
-      '{{d_revtitle}}': 'Chief Inspector', '{{d_revcompy}}': 'Sempra'
-    },
-    array: [{
-      values: [
-        { '{{r_labor}}': 'Foreman', '({{r_lbqty}})': '(1)', '{{r_lbhrs}}': '8', '{{r_lbinout}}': '07:00 - 15:30', '{{r_equip}}': 'Excavator', '{{r_eqqty}}': '1', '{{r_eqhrs}}': '8' }
-      ]
-    }]
-  }
-};
-
 // Home: Auto-list all .ejs files in /templates and .json files in /payloads
 app.get('/', (req, res) => {
   const ejsFiles = fs.readdirSync(TEMPLATES_DIR).filter(f => f.endsWith('.ejs'));
@@ -54,20 +22,20 @@ app.get('/', (req, res) => {
     ? ejsFiles.map(file => {
         const encodedFile = encodeURIComponent(file);
         const payloadLinks = jsonFiles.map(j =>
-          `<a href="/preview?tpl=${encodedFile}&data=${encodeURIComponent(j)}" style="margin-left:8px; font-size:12px; color:#2563eb;">[con ${j}]</a>`
+          `<a href="/preview?tpl=${encodedFile}&data=${encodeURIComponent(j)}" style="margin-left:8px; font-size:12px; color:#2563eb;">[${j}]</a>`
         ).join('');
         return `<li style="margin: 10px 0;">
           <a href="/preview?tpl=${encodedFile}" style="font-weight:bold; font-size:15px; color:#111;">📄 ${file}</a>
           ${payloadLinks}
         </li>`;
       }).join('')
-    : '<p style="color:#666;">No hay archivos .ejs todavía. Pega tus plantillas dentro de la carpeta <b>templates/</b> y recarga esta página.</p>';
+    : '<p style="color:#666;">No .ejs files found. Place your templates inside the <b>templates/</b> folder and reload this page.</p>';
 
   res.send(`
     <div style="font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 20px;">
-      <h2>EJS Report Previewer</h2>
-      <p style="color:#555; font-size:14px;">Carpeta de plantillas: <code>${TEMPLATES_DIR}</code><br>
-      Carpeta de payloads JSON (opcional): <code>${PAYLOADS_DIR}</code></p>
+      <h2>EJS & HTML Previewer</h2>
+      <p style="color:#555; font-size:14px;">Templates folder: <code>${TEMPLATES_DIR}</code><br>
+      Payloads folder (optional): <code>${PAYLOADS_DIR}</code></p>
       <hr style="border:none; border-top:1px solid #e5e7eb; margin:20px 0;">
       <ul style="list-style:none; padding:0;">${listItems}</ul>
     </div>
@@ -81,10 +49,16 @@ app.get('/preview', (req, res) => {
     const tplPath = path.join(TEMPLATES_DIR, tplName);
 
     if (!tplName || !fs.existsSync(tplPath)) {
-      return res.status(404).send('Template no encontrado en la carpeta templates/');
+      return res.status(404).send('Template not found in templates/ folder.');
     }
 
-    let jsonData = fallbackData;
+    let jsonData = {
+      templatevalues: {
+        directvalues: {},
+        array: []
+      }
+    };
+
     const dataName = req.query.data ? path.basename(req.query.data) : null;
     if (dataName) {
       const dataPath = path.join(PAYLOADS_DIR, dataName);
@@ -98,10 +72,10 @@ app.get('/preview', (req, res) => {
     const html = ejs.render(tplContent, jsonData, { filename: tplPath });
     res.send(html);
   } catch (err) {
-    res.status(500).send(`<pre style="color:red; padding:20px;">Error en EJS:\n${err.stack}</pre>`);
+    res.status(500).send(`<pre style="color:red; padding:20px;">EJS Render Error:\n${err.stack}</pre>`);
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Abre http://localhost:${PORT} en tu navegador`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
